@@ -65,31 +65,34 @@ public class JogoController {
  
 
     // Define que o endereço "/jogos" serve para mostrar a lista de jogos 
-    @GetMapping("/jogos") 
+    @GetMapping("/jogos")
+public String listar(@RequestParam(required = false) String busca,
+    @RequestParam(required = false) String plataforma,
+    @RequestParam(required = false) String status,
+    Model model) {
 
-    public String listar(@RequestParam(required = false) String busca,
-        @RequestParam(required = false) String plataforma,
-        Model model) { 
-    
-     List<Jogo> listaDeJogos;
+    List<Jogo> listaDeJogos;
 
     if (busca != null && !busca.isEmpty()) {
-        //para buscar o jogo p1
+        // para buscar o jogo
         listaDeJogos = jogoRepository.findByTituloContainingIgnoreCase(busca);
+
     } else if (plataforma != null && !plataforma.isEmpty()) {
-        // se escolheu uma plataforma p2
+        // se escolheu uma plataforma
         listaDeJogos = jogoRepository.findByPlataforma(plataforma);
+
+    } else if (status != null && !status.isEmpty()) {
+        // filtrar jogos pelo status
+        listaDeJogos = jogoRepository.findByStatus(status);
+
     } else {
-        // para filtar 
-        listaDeJogos = jogoRepository.findAll();
+       // exibir primeiro os jogos com maiores notas//filtrar
+    listaDeJogos = jogoRepository.findAllByOrderByNotaDesc();
     }
 
     model.addAttribute("jogos", listaDeJogos);
-    return "index"; 
-
-    }
-
- 
+    return "index";
+}
 
     //Create abrir o formulario vazio
     @GetMapping("/jogos/novo") 

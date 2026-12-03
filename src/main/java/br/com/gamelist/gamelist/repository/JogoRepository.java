@@ -17,5 +17,12 @@ public interface JogoRepository extends JpaRepository<Jogo, Long> {
 
     // p2 Filtra pelo nome
     List<Jogo> findByPlataforma(String plataforma);
+    
+    // p3 para filtar (quero jogar,jogando,concluido ou abandonado)
+    List<Jogo> findByStatus(String status);
 
+    //ultimo desafio
+    List<Jogo> findAllByOrderByNotaDesc();
+
+    
 }
